@@ -20,17 +20,20 @@ package xiroc.dungeoncrawl.dungeon.treasure.function;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class SuspiciousStew extends LootItemConditionalFunction {
     public static final MapCodec<SuspiciousStew> CODEC = RecordCodecBuilder.mapCodec((builder) -> commonFields(builder).apply(builder, SuspiciousStew::new));
@@ -61,8 +64,12 @@ public class SuspiciousStew extends LootItemConditionalFunction {
                 absorption, hunger, saturation, fireResistance, strength, speed, slowness, miningFatigue, haste, jumpBoost, wither};
     }
 
-    public SuspiciousStew(List<LootItemCondition> conditions) {
+    public SuspiciousStew(Optional<Holder<LootItemCondition>> conditions) {
         super(conditions);
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override

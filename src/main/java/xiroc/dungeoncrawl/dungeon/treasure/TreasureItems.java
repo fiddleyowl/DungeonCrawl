@@ -38,7 +38,7 @@ import java.util.Optional;
 import java.util.Set;
 
 public class TreasureItems {
-    private static final TooltipDisplay TOOLTIP_DISPLAY = new TooltipDisplay(false, new LinkedHashSet<>(Set.of(
+    private static final TooltipDisplay TOOLTIP_DISPLAY = new TooltipDisplay(true, false, new LinkedHashSet<>(Set.of(
             DataComponents.POTION_CONTENTS
     )));
 

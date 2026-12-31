@@ -28,7 +28,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -100,7 +99,7 @@ public class RandomItems {
     }
 
     public static WeightedRandom<Item> itemProvider(int stage) {
-        return switch (Mth.clamp(stage, 0, 4)) {
+        return switch (Math.clamp(stage, 0, 4)) {
             case 0 -> STAGE_1;
             case 1 -> STAGE_2;
             case 2 -> STAGE_3;
@@ -122,10 +121,10 @@ public class RandomItems {
      */
     public static ItemStack createShield(RandomSource rand, int lootLevel, RegistryAccess registryAccess) {
         ItemStack shield = new ItemStack(Items.SHIELD);
-        lootLevel = Mth.clamp(lootLevel, 0, 4);
+        lootLevel = Math.clamp(lootLevel, 0, 4);
         float f = rand.nextFloat();
         if (f < 0.12F + lootLevel * 0.02F) {
-            shield.enchant(enchantment(Enchantments.UNBREAKING, registryAccess), UNBREAKING_LEVELS[Mth.clamp(lootLevel, 0, 4)].nextInt(rand));
+            shield.enchant(enchantment(Enchantments.UNBREAKING, registryAccess), UNBREAKING_LEVELS[Math.clamp(lootLevel, 0, 4)].nextInt(rand));
             if (f < 0.04F + lootLevel * 0.01F) {
                 shield.enchant(enchantment(Enchantments.MENDING, registryAccess), 1);
             }

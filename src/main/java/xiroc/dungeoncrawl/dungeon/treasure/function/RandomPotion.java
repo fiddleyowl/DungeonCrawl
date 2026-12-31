@@ -21,14 +21,16 @@ package xiroc.dungeoncrawl.dungeon.treasure.function;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import xiroc.dungeoncrawl.dungeon.treasure.Loot;
 import xiroc.dungeoncrawl.dungeon.treasure.TreasureItems;
 
-import java.util.List;
+import java.util.Optional;
 
 public class RandomPotion extends LootItemConditionalFunction {
     public static final MapCodec<RandomPotion> CODEC = RecordCodecBuilder.mapCodec((builder) -> commonFields(builder)
@@ -38,9 +40,13 @@ public class RandomPotion extends LootItemConditionalFunction {
 
     public int lootLevel;
 
-    public RandomPotion(List<LootItemCondition> conditions, int lootLevel) {
+    public RandomPotion(Optional<Holder<LootItemCondition>> conditions, int lootLevel) {
         super(conditions);
         this.lootLevel = Math.max(0, lootLevel);
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override

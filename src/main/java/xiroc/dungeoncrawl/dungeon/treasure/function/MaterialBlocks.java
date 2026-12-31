@@ -21,6 +21,7 @@ package xiroc.dungeoncrawl.dungeon.treasure.function;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -39,21 +41,25 @@ import xiroc.dungeoncrawl.theme.Theme;
 import xiroc.dungeoncrawl.util.Pair;
 import xiroc.dungeoncrawl.util.Range;
 
-import java.util.List;
+import java.util.Optional;
 
 public class MaterialBlocks extends LootItemConditionalFunction {
     public static final MapCodec<MaterialBlocks> CODEC = RecordCodecBuilder.mapCodec((builder) -> commonFields(builder).apply(builder, MaterialBlocks::new));
 
     private static final Range AMOUNT = new Range(16, 64);
 
-    public MaterialBlocks(List<LootItemCondition> conditions) {
+    public MaterialBlocks(Optional<Holder<LootItemCondition>> conditions) {
         super(conditions);
     }
 
     @Override
+    protected void validateCustom(ValidationContext context) {
+    }
+
+    @Override
     public ItemStack run(ItemStack stack, LootContext context) {
-        if (context.hasParameter(LootContextParams.ORIGIN)) {
-            Vec3 origin = context.getParameter(LootContextParams.ORIGIN);
+        Vec3 origin = context.getOptional(LootContextParams.ORIGIN);
+        if (origin != null) {
             BlockPos chestPosition = new BlockPos((int) (origin.x - 0.5), (int) (origin.y - 0.5), (int) (origin.z - 0.5));
             BlockEntity chest = context.getLevel().getBlockEntity(chestPosition);
             if (chest != null && chest.getPersistentData().contains(DungeonCrawl.MOD_ID)) {

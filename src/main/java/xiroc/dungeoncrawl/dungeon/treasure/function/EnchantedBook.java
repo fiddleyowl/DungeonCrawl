@@ -21,15 +21,16 @@ package xiroc.dungeoncrawl.dungeon.treasure.function;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import xiroc.dungeoncrawl.dungeon.treasure.Loot;
 
-import java.util.List;
 import java.util.Optional;
 
 public class EnchantedBook extends LootItemConditionalFunction {
@@ -39,9 +40,13 @@ public class EnchantedBook extends LootItemConditionalFunction {
 
     public int lootLevel;
 
-    public EnchantedBook(List<LootItemCondition> conditions, int stage) {
+    public EnchantedBook(Optional<Holder<LootItemCondition>> conditions, int stage) {
         super(conditions);
         this.lootLevel = stage;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override
