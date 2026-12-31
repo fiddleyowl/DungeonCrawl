@@ -84,8 +84,8 @@ public class Dungeon extends Structure {
                 ChunkPos pos = new ChunkPos(context.chunkPos().x() + x, context.chunkPos().z() + z);
                 int centerX = QuartPos.fromBlock(pos.getBlockX(7));
                 int centerZ = QuartPos.fromBlock(pos.getBlockZ(7));
-                Holder<Biome> centerBiome = context.chunkGenerator().getBiomeSource().getNoiseBiome(centerX, context.chunkGenerator()
-                        .getFirstOccupiedHeight(centerX, centerZ, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()), centerZ, context.randomState().sampler());
+                Holder<Biome> centerBiome = context.noiseBiomeResolver().getNoiseBiome(centerX, context.chunkGenerator()
+                        .getFirstOccupiedHeight(centerX, centerZ, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()), centerZ);
                 if (!context.validBiome().test(centerBiome)) {
                     return true;
                 }

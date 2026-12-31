@@ -20,8 +20,8 @@ package xiroc.dungeoncrawl.dungeon;
 
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelAccessor;
@@ -77,11 +77,12 @@ public class DungeonBuilder {
         if (startPos.getY() < 16) {
             return Lists.newArrayList();
         }
-        this.biome = this.generationContext.chunkGenerator().getBiomeSource()
-                .getNoiseBiome(QuartPos.fromBlock(groundPos.getX()), QuartPos.fromBlock(groundPos.getY()), QuartPos.fromBlock(groundPos.getZ()),
-                        generationContext.randomState().sampler()).value();
+        Holder<Biome> biome = this.generationContext.noiseBiomeResolver()
+                .getNoiseBiome(QuartPos.fromBlock(groundPos.getX()), QuartPos.fromBlock(groundPos.getY()), QuartPos.fromBlock(groundPos.getZ()));
+        this.biome = biome.value();
+        Identifier registryName = biome.unwrapKey().map(key -> key.identifier()).orElse(null);
 
-        DungeonType type = DungeonType.randomType(this.generationContext.registryAccess().lookupOrThrow(Registries.BIOME).getKey(this.biome), this.generationContext.random());
+        DungeonType type = DungeonType.randomType(registryName, this.generationContext.random());
         generateLayout(type, DEFAULT_GENERATOR);
 
         List<DungeonPiece> pieces = Lists.newArrayList();
@@ -93,7 +94,7 @@ public class DungeonBuilder {
         entrance.model = type.entrances().roll(generationContext.random());
         entrance.createBoundingBox();
 
-        determineThemes();
+        determineThemes(registryName);
 
         entrance.theme = this.theme;
         entrance.secondaryTheme = this.secondaryTheme;
@@ -148,9 +149,7 @@ public class DungeonBuilder {
         }
     }
 
-    private void determineThemes() {
-        Identifier registryName = this.generationContext.registryAccess().lookupOrThrow(Registries.BIOME).getKey(biome);
-
+    private void determineThemes(Identifier registryName) {
         if (registryName != null) {
             if (this.theme == null) this.theme = Theme.randomTheme(registryName.toString(), this.generationContext.random());
         } else {
