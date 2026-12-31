@@ -5,7 +5,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.world.level.biome.Biomes;
 import net.neoforged.neoforge.common.Tags;
-import xiroc.dungeoncrawl.DungeonCrawl;
 import xiroc.dungeoncrawl.init.ModTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class DBiomeTags extends BiomeTagsProvider {
 
     public DBiomeTags(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-        super(packOutput, provider, DungeonCrawl.MOD_ID);
+        super(packOutput, provider);
     }
 
     @Override

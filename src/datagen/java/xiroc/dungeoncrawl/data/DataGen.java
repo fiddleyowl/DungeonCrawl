@@ -18,12 +18,13 @@
 
 package xiroc.dungeoncrawl.data;
 
-import net.minecraft.data.DataGenerator;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import xiroc.dungeoncrawl.DungeonCrawl;
 import xiroc.dungeoncrawl.data.loot.ChestLootTables;
 import xiroc.dungeoncrawl.data.tags.worldgen.DBiomeTags;
@@ -37,16 +38,17 @@ import java.util.List;
 public class DataGen {
 
     @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.add(Registries.LOOT_TABLE, new LootTableProvider(Loot.ALL_LOOT_TABLES,
+                List.of(new LootTableProvider.SubProviderEntry(ChestLootTables::new, LootContextParamSets.CHEST))));
+    }
+
+    @SubscribeEvent
     public static void gatherData(GatherDataEvent.Server event) {
-        DataGenerator generator = event.getGenerator();
+        event.addProvider(PrimaryThemes::new);
+        event.addProvider(SecondaryThemes::new);
 
-        generator.addProvider(true, new LootTableProvider(event.getGenerator().getPackOutput(),
-                Loot.ALL_LOOT_TABLES,
-                List.of(new LootTableProvider.SubProviderEntry(ChestLootTables::new, LootContextParamSets.CHEST)), event.getLookupProvider()));
-        generator.addProvider(true, new PrimaryThemes(generator.getPackOutput()));
-        generator.addProvider(true, new SecondaryThemes(generator.getPackOutput()));
-
-        generator.addProvider(true, new DBiomeTags(generator.getPackOutput(), event.getLookupProvider()));
+        event.addProvider(DBiomeTags::new);
     }
 
 }
