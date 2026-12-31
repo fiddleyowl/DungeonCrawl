@@ -55,7 +55,7 @@ public class DungeonCrawl {
     public DungeonCrawl(ModContainer modContainer) {
         LOGGER.info("Here we go! Launching Dungeon Crawl {}...", VERSION);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.CONFIG, "dungeon_crawl.toml");
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.CONFIG, "dungeon_crawl.toml");
 
         IEventBus modEventBus = Objects.requireNonNull(modContainer.getEventBus());
 
